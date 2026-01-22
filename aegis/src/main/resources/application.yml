@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: aegis
+
+  datasource:
+    url: jdbc:postgresql://localhost:5555/aegis
+    username: admin
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  rabbitmq:
+    addresses: amqps://amaagtso:VXnHPCcuMUQq5i2RlL2hDd_xIwjRP2X1@leopard.lmq.cloudamqp.com/amaagtso
+
+server:
+  port: 8080
+
+broker:
+  queue:
+    email:
+      name: email.queue
+    pedido:
+      name: pedido.queue
+
+jwt:
+  private:
+    key: classpath:app.key
+  public:
+    key: classpath:app.pub
